@@ -274,6 +274,30 @@
       </div>
     </div>
 
+    <!-- 新增：年度首尾月份累計相減對照表 (列印時隱藏) -->
+    <div class="no-print bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800">📐 年度首尾月份累計相減對照表</h3>
+          <p class="text-xs text-slate-500">直接將該年度首月累計與最新月累計相減，直觀呈現區間淨差額。</p>
+        </div>
+        <span id="firstLastRangeLabel" class="text-xs font-bold text-blue-700"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-300 text-xs md:text-sm font-mono">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 font-sans">
+              <th class="p-2 border border-slate-300 text-left">管線類別</th>
+              <th class="p-2 border border-slate-300 text-right">首月累計</th>
+              <th class="p-2 border border-slate-300 text-right">最新月累計</th>
+              <th class="p-2 border border-slate-300 text-right">相減差額 (最新 － 首月)</th>
+            </tr>
+          </thead>
+          <tbody id="firstLastDiffBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- 歷年年度新增管線長度統計總表 (列印時隱藏) -->
     <div class="no-print bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
       <div class="border-b border-slate-200 pb-3">
@@ -310,7 +334,6 @@
       return cloudRecords;
     }
 
-    // 計算某年度（可指定上限月份 maxMonth）的各月敷設加總
     function calcYearAdditions(yearRecs, maxMonth = null) {
       const targetRecs = maxMonth ? yearRecs.filter(r => r.month <= maxMonth) : yearRecs;
       let d_hp = 0, d_mp = 0, d_lp = 0;
@@ -682,6 +705,59 @@
       if (years.includes(Number(cur))) select.value = cur;
     }
 
+    function renderFirstLastDiffTable(records, filterYear) {
+      const targetYear = filterYear === 'ALL'
+        ? (parseInt(document.getElementById('inputYear').value) || 115)
+        : Number(filterYear);
+
+      const yrRecs = records.filter(r => r.year === targetYear).sort((a, b) => a.month - b.month);
+      const tbody = document.getElementById('firstLastDiffBody');
+      const rangeEl = document.getElementById('firstLastRangeLabel');
+      if (!tbody) return;
+
+      if (yrRecs.length < 2) {
+        if (rangeEl) rangeEl.innerText = `民國 ${targetYear} 年（需至少 2 個月資料）`;
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">資料不足 2 個月，無法計算首尾相減</td></tr>`;
+        return;
+      }
+
+      const first = yrRecs[0];
+      const last = yrRecs[yrRecs.length - 1];
+      if (rangeEl) {
+        rangeEl.innerText = `民國 ${targetYear} 年：${first.month}月累計 vs ${last.month}月累計`;
+      }
+
+      const d_hp_1 = Number(first.decl.hp_curr) || 0, d_hp_2 = Number(last.decl.hp_curr) || 0;
+      const d_mp_1 = Number(first.decl.mp_curr) || 0, d_mp_2 = Number(last.decl.mp_curr) || 0;
+      const d_lp_1 = Number(first.decl.lp_curr) || 0, d_lp_2 = Number(last.decl.lp_curr) || 0;
+      const d_tot_1 = d_hp_1 + d_mp_1 + d_lp_1, d_tot_2 = d_hp_2 + d_mp_2 + d_lp_2;
+
+      const r_hp_1 = Number(first.real.hp_curr) || 0, r_hp_2 = Number(last.real.hp_curr) || 0;
+      const r_mp_1 = Number(first.real.mp_curr) || 0, r_mp_2 = Number(last.real.mp_curr) || 0;
+
+      const items = [
+        { name: '申報_高壓', v1: d_hp_1, v2: d_hp_2 },
+        { name: '申報_中壓', v1: d_mp_1, v2: d_mp_2 },
+        { name: '申報_低壓', v1: d_lp_1, v2: d_lp_2 },
+        { name: '申報_合計', v1: d_tot_1, v2: d_tot_2, bold: true },
+        { name: '實際_高壓 (含MA)', v1: r_hp_1, v2: r_hp_2, rose: true },
+        { name: '實際_中壓', v1: r_mp_1, v2: r_mp_2, rose: true }
+      ];
+
+      tbody.innerHTML = items.map(it => {
+        const diff = it.v2 - it.v1;
+        const rowCls = it.rose ? 'bg-rose-50/30 text-rose-900' : (it.bold ? 'bg-blue-50/40 font-bold text-blue-900' : '');
+        return `
+          <tr class="${rowCls}">
+            <td class="p-2 border border-slate-300 font-sans font-semibold">${it.name}</td>
+            <td class="p-2 border border-slate-300 text-right">${fmt(it.v1)}</td>
+            <td class="p-2 border border-slate-300 text-right">${fmt(it.v2)}</td>
+            <td class="p-2 border border-slate-300 text-right font-bold">${fmtSign(diff)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAllTables() {
       const records = getRecords();
       const filterYear = document.getElementById('filterYearSelect').value;
@@ -719,6 +795,8 @@
           monthlyBody.appendChild(tr);
         });
       }
+
+      renderFirstLastDiffTable(records, filterYear);
 
       yearlyBody.innerHTML = '';
       const years = [...new Set(records.map(r => r.year))].sort((a, b) => a - b);
