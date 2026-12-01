@@ -12,6 +12,19 @@
       .no-print { display: none !important; }
       body.hide-real-on-print #realReportSection { display: none !important; }
       body.hide-real-on-print #yearlySummarySection { display: none !important; }
+
+      /* 單獨列印瓦協申報表模式 */
+      body.print-waxies-only > * { display: none !important; }
+      body.print-waxies-only .print-container { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      body.print-waxies-only .print-container > div:not(#waxiesReportSection) { display: none !important; }
+      body.print-waxies-only #waxiesReportSection {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 16px !important;
+        margin: 0 !important;
+      }
+
       body { background: white !important; padding: 0 !important; margin: 0 !important; }
       .print-container { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
       input { border: none !important; background: transparent !important; text-align: right; }
@@ -274,30 +287,6 @@
       </div>
     </div>
 
-    <!-- 新增：年度首尾月份累計相減對照表 (列印時隱藏) -->
-    <div class="no-print bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-800">📐 年度首尾月份累計相減對照表</h3>
-          <p class="text-xs text-slate-500">直接將該年度首月累計與最新月累計相減，直觀呈現區間淨差額。</p>
-        </div>
-        <span id="firstLastRangeLabel" class="text-xs font-bold text-blue-700"></span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse border border-slate-300 text-xs md:text-sm font-mono">
-          <thead>
-            <tr class="bg-slate-100 text-slate-800 font-sans">
-              <th class="p-2 border border-slate-300 text-left">管線類別</th>
-              <th class="p-2 border border-slate-300 text-right">首月累計</th>
-              <th class="p-2 border border-slate-300 text-right">最新月累計</th>
-              <th class="p-2 border border-slate-300 text-right">相減差額 (最新 － 首月)</th>
-            </tr>
-          </thead>
-          <tbody id="firstLastDiffBody"></tbody>
-        </table>
-      </div>
-    </div>
-
     <!-- 歷年年度新增管線長度統計總表 (列印時隱藏) -->
     <div class="no-print bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
       <div class="border-b border-slate-200 pb-3">
@@ -324,11 +313,75 @@
       </div>
     </div>
 
+    <!-- 最下方：瓦協申報精簡表（即時連動最上方對外申報表，支援單獨列印） -->
+    <div id="waxiesReportSection" class="bg-white p-6 rounded-xl shadow-sm border-2 border-blue-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <div>
+          <span class="bg-blue-700 text-white text-xs px-2 py-0.5 rounded font-bold mr-2 no-print">業務部／瓦協申報</span>
+          <h3 class="inline text-lg font-bold text-slate-800" style="font-family: 'DFKai-SB', '標楷體', serif;">
+            <span class="titleYear">115</span> 年 <span class="titleMonth">11</span> 月 欣雄天然氣股份有限公司 瓦協申報管線長度表
+          </h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-medium text-slate-500">單位：公尺</span>
+          <button onclick="printWaxiesOnly()" class="no-print bg-blue-700 hover:bg-blue-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm">
+            🖨️ 單獨列印此表
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-300 text-sm font-mono">
+          <thead>
+            <tr class="bg-blue-50 text-slate-800 font-sans">
+              <th class="p-2.5 border border-slate-300 text-center w-1/4">管線類別</th>
+              <th class="p-2.5 border border-slate-300 text-right w-1/4">本月敷設長度</th>
+              <th class="p-2.5 border border-slate-300 text-right w-1/4">本月累計長度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">高壓</td>
+              <td class="p-2.5 border border-slate-300 text-right" id="waxies_hp_diff">0.00</td>
+              <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_hp_curr">0.00</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">中壓</td>
+              <td class="p-2.5 border border-slate-300 text-right" id="waxies_mp_diff">0.00</td>
+              <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_mp_curr">0.00</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">低壓</td>
+              <td class="p-2.5 border border-slate-300 text-right" id="waxies_lp_diff">0.00</td>
+              <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_lp_curr">0.00</td>
+            </tr>
+            <tr class="bg-blue-50/50 font-bold text-blue-900">
+              <td class="p-2.5 border border-slate-300 text-center font-sans">合計</td>
+              <td class="p-2.5 border border-slate-300 text-right" id="waxies_tot_diff">0.00</td>
+              <td class="p-2.5 border border-slate-300 text-right text-blue-700" id="waxies_tot_curr">0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJn2nUykx430kvu6Tqio2_5Wc4iWliGGr9Wm2u21jgZ33IvWHAh1v8rBCt8_RwfZj3fQ/exec';
     let cloudRecords = [];
+
+    function printWaxiesOnly() {
+      document.body.classList.add('print-waxies-only');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('print-waxies-only');
+      }, 300);
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-waxies-only');
+    });
 
     function getRecords() {
       return cloudRecords;
@@ -503,6 +556,21 @@
       reader.readAsArrayBuffer(file);
     }
 
+    function updateWaxiesTable(d_hp_d, d_mp_d, d_lp_d, d_hp_c, d_mp_c, d_lp_c) {
+      const tot_d = d_hp_d + d_mp_d + d_lp_d;
+      const tot_c = d_hp_c + d_mp_c + d_lp_c;
+
+      document.getElementById('waxies_hp_diff').innerText = fmt(d_hp_d);
+      document.getElementById('waxies_mp_diff').innerText = fmt(d_mp_d);
+      document.getElementById('waxies_lp_diff').innerText = fmt(d_lp_d);
+      document.getElementById('waxies_tot_diff').innerText = fmt(tot_d);
+
+      document.getElementById('waxies_hp_curr').innerText = fmt(d_hp_c);
+      document.getElementById('waxies_mp_curr').innerText = fmt(d_mp_c);
+      document.getElementById('waxies_lp_curr').innerText = fmt(d_lp_c);
+      document.getElementById('waxies_tot_curr').innerText = fmt(tot_c);
+    }
+
     function recalc() {
       const d_hp_p = numVal('decl_hp_prev'), d_hp_c = numVal('decl_hp_curr');
       const d_mp_p = numVal('decl_mp_prev'), d_mp_c = numVal('decl_mp_curr');
@@ -519,6 +587,8 @@
       document.getElementById('decl_tot_prev').innerText = fmt(d_hp_p + d_mp_p + d_lp_p);
       document.getElementById('decl_tot_diff').innerText = fmt(d_hp_d + d_mp_d + d_lp_d);
       document.getElementById('decl_tot_curr').innerText = fmt(d_hp_c + d_mp_c + d_lp_c);
+
+      updateWaxiesTable(d_hp_d, d_mp_d, d_lp_d, d_hp_c, d_mp_c, d_lp_c);
 
       const r_hp_p = numVal('real_hp_prev'), r_hp_c = numVal('real_hp_curr');
       const r_mp_p = numVal('real_mp_prev'), r_mp_c = numVal('real_mp_curr');
@@ -705,59 +775,6 @@
       if (years.includes(Number(cur))) select.value = cur;
     }
 
-    function renderFirstLastDiffTable(records, filterYear) {
-      const targetYear = filterYear === 'ALL'
-        ? (parseInt(document.getElementById('inputYear').value) || 115)
-        : Number(filterYear);
-
-      const yrRecs = records.filter(r => r.year === targetYear).sort((a, b) => a.month - b.month);
-      const tbody = document.getElementById('firstLastDiffBody');
-      const rangeEl = document.getElementById('firstLastRangeLabel');
-      if (!tbody) return;
-
-      if (yrRecs.length < 2) {
-        if (rangeEl) rangeEl.innerText = `民國 ${targetYear} 年（需至少 2 個月資料）`;
-        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">資料不足 2 個月，無法計算首尾相減</td></tr>`;
-        return;
-      }
-
-      const first = yrRecs[0];
-      const last = yrRecs[yrRecs.length - 1];
-      if (rangeEl) {
-        rangeEl.innerText = `民國 ${targetYear} 年：${first.month}月累計 vs ${last.month}月累計`;
-      }
-
-      const d_hp_1 = Number(first.decl.hp_curr) || 0, d_hp_2 = Number(last.decl.hp_curr) || 0;
-      const d_mp_1 = Number(first.decl.mp_curr) || 0, d_mp_2 = Number(last.decl.mp_curr) || 0;
-      const d_lp_1 = Number(first.decl.lp_curr) || 0, d_lp_2 = Number(last.decl.lp_curr) || 0;
-      const d_tot_1 = d_hp_1 + d_mp_1 + d_lp_1, d_tot_2 = d_hp_2 + d_mp_2 + d_lp_2;
-
-      const r_hp_1 = Number(first.real.hp_curr) || 0, r_hp_2 = Number(last.real.hp_curr) || 0;
-      const r_mp_1 = Number(first.real.mp_curr) || 0, r_mp_2 = Number(last.real.mp_curr) || 0;
-
-      const items = [
-        { name: '申報_高壓', v1: d_hp_1, v2: d_hp_2 },
-        { name: '申報_中壓', v1: d_mp_1, v2: d_mp_2 },
-        { name: '申報_低壓', v1: d_lp_1, v2: d_lp_2 },
-        { name: '申報_合計', v1: d_tot_1, v2: d_tot_2, bold: true },
-        { name: '實際_高壓 (含MA)', v1: r_hp_1, v2: r_hp_2, rose: true },
-        { name: '實際_中壓', v1: r_mp_1, v2: r_mp_2, rose: true }
-      ];
-
-      tbody.innerHTML = items.map(it => {
-        const diff = it.v2 - it.v1;
-        const rowCls = it.rose ? 'bg-rose-50/30 text-rose-900' : (it.bold ? 'bg-blue-50/40 font-bold text-blue-900' : '');
-        return `
-          <tr class="${rowCls}">
-            <td class="p-2 border border-slate-300 font-sans font-semibold">${it.name}</td>
-            <td class="p-2 border border-slate-300 text-right">${fmt(it.v1)}</td>
-            <td class="p-2 border border-slate-300 text-right">${fmt(it.v2)}</td>
-            <td class="p-2 border border-slate-300 text-right font-bold">${fmtSign(diff)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
     function renderAllTables() {
       const records = getRecords();
       const filterYear = document.getElementById('filterYearSelect').value;
@@ -795,8 +812,6 @@
           monthlyBody.appendChild(tr);
         });
       }
-
-      renderFirstLastDiffTable(records, filterYear);
 
       yearlyBody.innerHTML = '';
       const years = [...new Set(records.map(r => r.year))].sort((a, b) => a - b);
