@@ -122,21 +122,21 @@
           <tbody>
             <tr>
               <td class="text-center font-bold">高壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_hp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_hp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="decl_hp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_hp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_hp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr>
               <td class="text-center font-bold">中壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_mp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_mp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="decl_mp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_mp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_mp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr>
               <td class="text-center font-bold">低壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_lp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_lp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="decl_lp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="decl_lp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="decl_lp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-blue-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr class="font-bold">
               <td class="text-center">合計</td>
@@ -178,21 +178,21 @@
           <tbody>
             <tr>
               <td class="text-center font-bold">高壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_hp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_hp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="real_hp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_hp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_hp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr>
               <td class="text-center font-bold">中壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_mp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_mp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="real_mp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_mp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_mp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr>
               <td class="text-center font-bold">低壓管線</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_lp_prev" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_lp_prev" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-amber-50/60 px-2 py-0.5 rounded outline-none font-mono" /></td>
               <td class="text-right font-mono bg-slate-50/50" id="real_lp_diff">0.00</td>
-              <td class="text-right"><input type="number" step="0.01" id="real_lp_curr" oninput="recalc()" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
+              <td class="text-right"><input type="text" inputmode="decimal" id="real_lp_curr" oninput="onLengthInput(this)" onblur="formatLengthOnBlur(this)" placeholder="0.00" class="w-full text-right bg-rose-50/60 px-2 py-0.5 rounded outline-none font-mono font-semibold" /></td>
             </tr>
             <tr class="font-bold">
               <td class="text-center">合計</td>
@@ -382,6 +382,55 @@
       return cloudRecords;
     }
 
+    function parseRawNumber(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      const cleaned = String(val).replace(/,/g, '').trim();
+      const num = parseFloat(cleaned);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function formatTypingNumber(rawStr) {
+      let cleaned = String(rawStr).replace(/[^0-9.-]/g, '');
+      const isNeg = cleaned.startsWith('-');
+      cleaned = cleaned.replace(/-/g, '');
+      const parts = cleaned.split('.');
+      let intPart = parts[0] || '';
+      const decPart = parts.length > 1 ? '.' + parts.slice(1).join('').slice(0, 2) : '';
+      if (intPart !== '') {
+        intPart = Number(intPart).toLocaleString('en-US');
+      }
+      return (isNeg ? '-' : '') + intPart + decPart;
+    }
+
+    function onLengthInput(el) {
+      el.value = formatTypingNumber(el.value);
+      recalc();
+    }
+
+    function formatLengthOnBlur(el) {
+      const raw = String(el.value).replace(/,/g, '').trim();
+      if (raw === '' || raw === '-') {
+        el.value = '';
+        recalc();
+        return;
+      }
+      const num = parseFloat(raw);
+      if (!Number.isNaN(num)) {
+        el.value = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      recalc();
+    }
+
+    function setFormattedInput(id, val) {
+      const el = document.getElementById(id);
+      if (val === '' || val === null || val === undefined) {
+        el.value = '';
+        return;
+      }
+      const num = Number(val);
+      el.value = Number.isNaN(num) ? '' : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     function calcYearAdditions(yearRecs, maxMonth = null) {
       const targetRecs = maxMonth ? yearRecs.filter(r => r.month <= maxMonth) : yearRecs;
       let d_hp = 0, d_mp = 0, d_lp = 0;
@@ -472,7 +521,7 @@
     }
 
     function numVal(id) {
-      return parseFloat(document.getElementById(id).value) || 0;
+      return parseRawNumber(document.getElementById(id).value);
     }
 
     function togglePrintReal() {
@@ -514,7 +563,7 @@
             if (!pressureKey || !lengthKey) return;
 
             const pVal = String(row[pressureKey]).replace(/'/g, '').trim().toUpperCase();
-            const len = parseFloat(row[lengthKey]) || 0;
+            const len = parseRawNumber(row[lengthKey]);
             const rowText = Object.values(row).map(v => String(v)).join(' ').toUpperCase();
             const hasMA = rowText.includes('MA');
 
@@ -531,13 +580,13 @@
             }
           });
 
-          document.getElementById('decl_hp_curr').value = decl_H.toFixed(2);
-          document.getElementById('decl_mp_curr').value = decl_M.toFixed(2);
-          document.getElementById('decl_lp_curr').value = decl_L.toFixed(2);
+          setFormattedInput('decl_hp_curr', decl_H);
+          setFormattedInput('decl_mp_curr', decl_M);
+          setFormattedInput('decl_lp_curr', decl_L);
 
-          document.getElementById('real_hp_curr').value = (decl_H + ma_M_to_H).toFixed(2);
-          document.getElementById('real_mp_curr').value = (decl_M - ma_M_to_H).toFixed(2);
-          document.getElementById('real_lp_curr').value = decl_L.toFixed(2);
+          setFormattedInput('real_hp_curr', decl_H + ma_M_to_H);
+          setFormattedInput('real_mp_curr', decl_M - ma_M_to_H);
+          setFormattedInput('real_lp_curr', decl_L);
 
           recalc();
           document.getElementById('excelParseResult').innerText =
@@ -672,16 +721,16 @@
       const prev = records.find(r => r.year === py && r.month === pm);
 
       if (prev) {
-        document.getElementById('decl_hp_prev').value = prev.decl.hp_curr;
-        document.getElementById('decl_mp_prev').value = prev.decl.mp_curr;
-        document.getElementById('decl_lp_prev').value = prev.decl.lp_curr;
+        setFormattedInput('decl_hp_prev', prev.decl.hp_curr);
+        setFormattedInput('decl_mp_prev', prev.decl.mp_curr);
+        setFormattedInput('decl_lp_prev', prev.decl.lp_curr);
         document.getElementById('decl_hp_curr').value = '';
         document.getElementById('decl_mp_curr').value = '';
         document.getElementById('decl_lp_curr').value = '';
 
-        document.getElementById('real_hp_prev').value = prev.real.hp_curr;
-        document.getElementById('real_mp_prev').value = prev.real.mp_curr;
-        document.getElementById('real_lp_prev').value = prev.real.lp_curr;
+        setFormattedInput('real_hp_prev', prev.real.hp_curr);
+        setFormattedInput('real_mp_prev', prev.real.mp_curr);
+        setFormattedInput('real_lp_prev', prev.real.lp_curr);
         document.getElementById('real_hp_curr').value = '';
         document.getElementById('real_mp_curr').value = '';
         document.getElementById('real_lp_curr').value = '';
@@ -728,19 +777,19 @@
       document.querySelectorAll('.titleYear').forEach(el => el.innerText = rec.year);
       document.querySelectorAll('.titleMonth').forEach(el => el.innerText = String(rec.month).padStart(2, '0'));
 
-      document.getElementById('decl_hp_prev').value = rec.decl.hp_prev;
-      document.getElementById('decl_hp_curr').value = rec.decl.hp_curr;
-      document.getElementById('decl_mp_prev').value = rec.decl.mp_prev;
-      document.getElementById('decl_mp_curr').value = rec.decl.mp_curr;
-      document.getElementById('decl_lp_prev').value = rec.decl.lp_prev;
-      document.getElementById('decl_lp_curr').value = rec.decl.lp_curr;
+      setFormattedInput('decl_hp_prev', rec.decl.hp_prev);
+      setFormattedInput('decl_hp_curr', rec.decl.hp_curr);
+      setFormattedInput('decl_mp_prev', rec.decl.mp_prev);
+      setFormattedInput('decl_mp_curr', rec.decl.mp_curr);
+      setFormattedInput('decl_lp_prev', rec.decl.lp_prev);
+      setFormattedInput('decl_lp_curr', rec.decl.lp_curr);
 
-      document.getElementById('real_hp_prev').value = rec.real.hp_prev;
-      document.getElementById('real_hp_curr').value = rec.real.hp_curr;
-      document.getElementById('real_mp_prev').value = rec.real.mp_prev;
-      document.getElementById('real_mp_curr').value = rec.real.mp_curr;
-      document.getElementById('real_lp_prev').value = rec.real.lp_prev;
-      document.getElementById('real_lp_curr').value = rec.real.lp_curr;
+      setFormattedInput('real_hp_prev', rec.real.hp_prev);
+      setFormattedInput('real_hp_curr', rec.real.hp_curr);
+      setFormattedInput('real_mp_prev', rec.real.mp_prev);
+      setFormattedInput('real_mp_curr', rec.real.mp_curr);
+      setFormattedInput('real_lp_prev', rec.real.lp_prev);
+      setFormattedInput('real_lp_curr', rec.real.lp_curr);
 
       recalc();
       if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
