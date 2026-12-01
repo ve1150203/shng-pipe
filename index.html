@@ -313,7 +313,7 @@
       </div>
     </div>
 
-    <!-- 最下方：瓦協申報精簡表（即時連動最上方對外申報表，支援單獨列印） -->
+    <!-- 最下方：瓦協申報精簡表（僅保留本月累計長度，即時連動最上方對外申報表） -->
     <div id="waxiesReportSection" class="bg-white p-6 rounded-xl shadow-sm border-2 border-blue-200 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <div>
@@ -330,34 +330,29 @@
         </div>
       </div>
 
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto max-w-2xl">
         <table class="w-full border-collapse border border-slate-300 text-sm font-mono">
           <thead>
             <tr class="bg-blue-50 text-slate-800 font-sans">
-              <th class="p-2.5 border border-slate-300 text-center w-1/4">管線類別</th>
-              <th class="p-2.5 border border-slate-300 text-right w-1/4">本月敷設長度</th>
-              <th class="p-2.5 border border-slate-300 text-right w-1/4">本月累計長度</th>
+              <th class="p-2.5 border border-slate-300 text-center w-1/2">管線類別</th>
+              <th class="p-2.5 border border-slate-300 text-right w-1/2">本月累計長度</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">高壓</td>
-              <td class="p-2.5 border border-slate-300 text-right" id="waxies_hp_diff">0.00</td>
               <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_hp_curr">0.00</td>
             </tr>
             <tr>
               <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">中壓</td>
-              <td class="p-2.5 border border-slate-300 text-right" id="waxies_mp_diff">0.00</td>
               <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_mp_curr">0.00</td>
             </tr>
             <tr>
               <td class="p-2.5 border border-slate-300 text-center font-sans font-bold">低壓</td>
-              <td class="p-2.5 border border-slate-300 text-right" id="waxies_lp_diff">0.00</td>
               <td class="p-2.5 border border-slate-300 text-right font-semibold" id="waxies_lp_curr">0.00</td>
             </tr>
             <tr class="bg-blue-50/50 font-bold text-blue-900">
               <td class="p-2.5 border border-slate-300 text-center font-sans">合計</td>
-              <td class="p-2.5 border border-slate-300 text-right" id="waxies_tot_diff">0.00</td>
               <td class="p-2.5 border border-slate-300 text-right text-blue-700" id="waxies_tot_curr">0.00</td>
             </tr>
           </tbody>
@@ -556,15 +551,8 @@
       reader.readAsArrayBuffer(file);
     }
 
-    function updateWaxiesTable(d_hp_d, d_mp_d, d_lp_d, d_hp_c, d_mp_c, d_lp_c) {
-      const tot_d = d_hp_d + d_mp_d + d_lp_d;
+    function updateWaxiesTable(d_hp_c, d_mp_c, d_lp_c) {
       const tot_c = d_hp_c + d_mp_c + d_lp_c;
-
-      document.getElementById('waxies_hp_diff').innerText = fmt(d_hp_d);
-      document.getElementById('waxies_mp_diff').innerText = fmt(d_mp_d);
-      document.getElementById('waxies_lp_diff').innerText = fmt(d_lp_d);
-      document.getElementById('waxies_tot_diff').innerText = fmt(tot_d);
-
       document.getElementById('waxies_hp_curr').innerText = fmt(d_hp_c);
       document.getElementById('waxies_mp_curr').innerText = fmt(d_mp_c);
       document.getElementById('waxies_lp_curr').innerText = fmt(d_lp_c);
@@ -588,7 +576,7 @@
       document.getElementById('decl_tot_diff').innerText = fmt(d_hp_d + d_mp_d + d_lp_d);
       document.getElementById('decl_tot_curr').innerText = fmt(d_hp_c + d_mp_c + d_lp_c);
 
-      updateWaxiesTable(d_hp_d, d_mp_d, d_lp_d, d_hp_c, d_mp_c, d_lp_c);
+      updateWaxiesTable(d_hp_c, d_mp_c, d_lp_c);
 
       const r_hp_p = numVal('real_hp_prev'), r_hp_c = numVal('real_hp_curr');
       const r_mp_p = numVal('real_mp_prev'), r_mp_c = numVal('real_mp_curr');
